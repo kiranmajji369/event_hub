@@ -1,0 +1,1 @@
+﻿const fs=require('fs');const path=require('path');const p=path.join(__dirname,'../../client/node_modules/playwright');if(!fs.existsSync(p)){console.error('E2E tests blocked: Playwright is not installed. Install it explicitly before running browser tests.');process.exit(2)}console.log('Playwright detected; browser suite is not yet configured.');process.exit(2);

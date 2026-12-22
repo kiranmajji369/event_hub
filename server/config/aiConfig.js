@@ -1,0 +1,4 @@
+﻿const crypto=require('crypto');
+const config={enabled:String(process.env.AI_ENABLED||'false').toLowerCase()==='true'&&Boolean(process.env.OPENAI_API_KEY),provider:process.env.AI_PROVIDER||'openai',textModel:process.env.OPENAI_TEXT_MODEL||'gpt-4o-mini',imageModel:process.env.OPENAI_IMAGE_MODEL||'gpt-image-2.5-sunburst',maxOutputTokens:Number(process.env.AI_MAX_OUTPUT_TOKENS||1500),timeoutMs:Number(process.env.AI_REQUEST_TIMEOUT_MS||30000),maxToolCalls:Number(process.env.AI_MAX_TOOL_CALLS||5),dailyLimit:Number(process.env.AI_DAILY_REQUEST_LIMIT||50),imageDailyLimit:Number(process.env.AI_IMAGE_DAILY_LIMIT||5),monthlyBudget:Number(process.env.AI_MONTHLY_BUDGET_USD||20),logPromptContent:String(process.env.AI_LOG_PROMPT_CONTENT||'false')==='true'};
+function safetyIdentifier(value){return crypto.createHash('sha256').update(String(value||'anonymous')).digest('hex').slice(0,64)}
+module.exports={config,safetyIdentifier};

@@ -1,0 +1,14 @@
+.admin-notification-panel{position:fixed;top:78px;right:28px;z-index:50;width:min(360px,calc(100vw - 40px));padding:16px;background:#fff;color:#17102e;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 18px 50px #17102e2b}.admin-notification-panel b{display:block;margin-bottom:10px}.admin-notification-panel article{padding:10px 0;border-top:1px solid #eee;font-size:13px}.admin-notification-panel article strong,.admin-notification-panel article small{display:block}.admin-notification-panel article small{color:#64748b;margin-top:4px}
+.hero{height:500px!important;min-height:500px!important}
+.grid .card .poster{height:165px!important;overflow:hidden;background:#111827!important}
+.grid .card .poster>img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:#111827}
+.grid .card .copy{padding:11px!important}
+.grid .card .copy h3{margin:4px 0 7px!important;font-size:14px!important}
+.grid .card .copy p{margin:4px 0!important;font-size:10px!important}
+@media(max-width:850px){.hero{height:460px!important;min-height:460px!important}.grid .card .poster{height:155px!important}}
+.promo{display:block!important;background:#b9b8e8!important;color:#172033!important;padding:24px 26px 28px!important;margin:36px 0 26px!important;min-height:0!important;border-radius:0!important}
+.promo>div{display:none!important}
+.promo:before{content:'Google Rating   4.9  ★★★★★   Based on 74 Reviews                         Write a Review';white-space:pre-wrap;display:block!important;background:#eef8ff!important;border:1px solid #9fe5e5;border-radius:8px;color:#172033!important;font:700 15px/1.5 'DM Sans'!important;letter-spacing:0;padding:17px 18px!important;margin:0 0 18px!important}
+.promo:after{content:'K  Kaitlin Beaver\\A  ★★★★★\\A  October 4, 2024\\A  Smooth booking and clear tickets.\\A\\A  N  Nisha Verma\\A  ★★★★★\\A  August 5, 2024\\A  Easy event discovery and checkout.\\A\\A  D  Dhruv Nair\\A  ★★★★★\\A  June 14, 2024\\A  Digital tickets made entry simple.\\A\\A  F  Farah Khan\\A  ★★★★★\\A  May 10, 2024\\A  Helpful event details and quick booking.\\A\\A  M  Mahmudul Haque\\A  ★★★★★\\A  January 15, 2024\\A  Seat selection was simple and clear.\\A\\A  H  Hasan Imruz\\A  ★★★★★\\A  March 28, 2024\\A  A reliable Event Hub experience.';white-space:pre-wrap;display:block!important;columns:3;column-gap:18px;background:#fff!important;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 8px 24px #17203310;color:#526581!important;font:12px/1.5 'DM Sans'!important;padding:18px 20px!important;min-height:210px!important;max-width:none!important}
+@media(max-width:850px){.promo:after{columns:2}}
+@media(max-width:520px){.promo:after{columns:1}}

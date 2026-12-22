@@ -1,0 +1,2 @@
+.brand-logo{display:block;width:154px;height:auto;color:inherit}.brand-logo img{display:block;width:100%;height:auto}.logo{display:flex;align-items:center}.logo .brand-logo{width:154px}.dash-brand .brand-logo{width:148px}.auth-header .brand-logo{width:170px}.organizer-control-brand .brand-logo{width:145px}@media(max-width:600px){.logo .brand-logo{width:138px}}
+.organizer-control-brand>span,.organizer-control-brand>b{display:none}.organizer-control-brand:before{content:'';display:block;width:145px;height:39px;background:url('/eventhub-logo.svg') center/contain no-repeat}

@@ -1,0 +1,6 @@
+﻿const {config,safetyIdentifier}=require('../../config/aiConfig');
+let client=null;
+function getClient(){if(!config.enabled)return null;if(!client){const OpenAI=require('openai');client=new OpenAI({apiKey:process.env.OPENAI_API_KEY,timeout:config.timeoutMs,maxRetries:1})}return client}
+async function generateText({instructions,input,userId}){const ai=getClient();if(!ai)return {enabled:false,message:'AI features are disabled. Set AI_ENABLED=true and OPENAI_API_KEY in server/.env.'};const response=await ai.responses.create({model:config.textModel,instructions,input,max_output_tokens:config.maxOutputTokens,safety_identifier:safetyIdentifier(userId)});return {enabled:true,text:response.output_text||'',usage:response.usage||null,model:config.textModel}}
+async function generateImage({prompt,userId}){const ai=getClient();if(!ai)return {enabled:false,message:'AI poster generation is disabled. Configure the server AI settings first.'};const result=await ai.images.generate({model:config.imageModel,prompt,safety_identifier:safetyIdentifier(userId)});const encoded=result.data?.[0]?.b64_json;if(!encoded)throw new Error('Image generation returned no image');return {enabled:true,base64:encoded,model:config.imageModel}}
+module.exports={generateText,generateImage};

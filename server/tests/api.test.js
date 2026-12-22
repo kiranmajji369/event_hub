@@ -1,0 +1,6 @@
+﻿const test=require('node:test');const assert=require('node:assert/strict');const {spawn}=require('child_process');const http=require('http');let child;let base='http://127.0.0.1:5000';
+function request(path){return new Promise((resolve,reject)=>{const req=http.get(base+path,res=>{let body='';res.on('data',d=>body+=d);res.on('end',()=>resolve({status:res.statusCode,body:JSON.parse(body)}))});req.on('error',reject);req.setTimeout(5000,()=>req.destroy(new Error('timeout')))})}
+test.before(async()=>{child=spawn(process.execPath,['server.js'],{cwd:require('path').join(__dirname,'..'),stdio:'ignore'});for(let i=0;i<30;i++){try{await request('/api/health');return}catch{await new Promise(r=>setTimeout(r,250))}}throw new Error('server did not start')});
+test('health reports server and database fields',async()=>{const r=await request('/api/health');assert.equal(r.status,200);assert.equal(r.body.success,true);assert.equal(r.body.server,'ok');assert.ok(['ok','unavailable'].includes(r.body.database))});
+test('AI status does not expose the API key',async()=>{const r=await request('/api/ai/status');assert.equal(r.status,200);assert.equal(Object.hasOwn(r.body.data,'apiKey'),false)});
+test.after(()=>{if(child)child.kill()});

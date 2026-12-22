@@ -1,0 +1,1 @@
+﻿const {spawnSync}=require('child_process');const fs=require('fs');const path=require('path');const root=path.resolve(__dirname,'../..');const result=spawnSync(process.execPath,['--test','server/tests/unit.test.js','server/tests/api.test.js'],{cwd:root,stdio:'inherit'});process.exitCode=result.status||1;
